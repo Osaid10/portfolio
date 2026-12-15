@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.playwright-mcp/
+*.log
+.archive/
+art/in/
+art/out/
+__pycache__/

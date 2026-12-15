@@ -1,0 +1,392 @@
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource/fragment-mono';
+@import '@fontsource-variable/doto/rond.css';
+
+/* Shared by the case studies, the plain page and the 404. The homepage has its own lab.css. */
+:root {
+  --paper: #05130b;
+  --paper-2: #0a2114;
+  --ink: #d4f5e1;
+  --ink-2: #8fb8a1;
+  --signal: #3dff8a;
+  --spark: #ffb27a;
+  --f-text: 'Hanken Grotesk Variable', sans-serif;
+  --f-mono: 'Fragment Mono', monospace;
+  --f-dot: 'Doto Variable', monospace;
+  --step--1: 0.88rem;
+  --step-0: 1.06rem;
+  --step-1: 1.3rem;
+  --step-3: clamp(2.4rem, 5vw, 4.4rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: #030806;
+  color: var(--ink);
+  font-family: var(--f-text);
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: 0;
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--signal);
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--spark);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--signal);
+  color: #030806;
+}
+h1,
+h2 {
+  font-family: var(--f-dot);
+  font-weight: 900;
+  font-variation-settings: 'ROND' 100;
+  line-height: 1;
+  margin: 0;
+  color: #eafff2;
+  text-wrap: balance;
+}
+.mono {
+  font-family: var(--f-mono);
+  font-size: var(--step--1);
+}
+
+.btn {
+  font-family: var(--f-mono);
+  font-size: 0.86rem;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 0.8em 1.1em;
+  cursor: pointer;
+  border-radius: 0;
+}
+.btn:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  color: var(--paper);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------- demos */
+
+.d-wrap {
+  display: grid;
+  gap: 0;
+}
+.d-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid rgb(61 255 138 / 0.3);
+}
+.d-bar .grow {
+  flex: 1;
+}
+.d-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.d-split > * + * {
+  border-left: 1px solid rgb(61 255 138 / 0.3);
+}
+@media (max-width: 760px) {
+  .d-split {
+    grid-template-columns: 1fr;
+  }
+  .d-split > * + * {
+    border-left: 0;
+    border-top: 1px solid rgb(61 255 138 / 0.3);
+  }
+}
+.d-pane {
+  padding: clamp(14px, 2vw, 24px);
+  min-width: 0;
+}
+.d-pane h4 {
+  margin: 0 0 12px;
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.d-big {
+  font-family: var(--f-dot);
+  font-size: var(--step-3);
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.d-stat {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.d-stat span:first-child {
+  font-family: var(--f-mono);
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.d-stat strong {
+  font-weight: 500;
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+}
+.d-log {
+  font-family: var(--f-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 340px;
+  overflow: auto;
+}
+.d-log li {
+  padding: 4px 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.d-log li.hot {
+  color: var(--signal);
+}
+.d-status {
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  padding: 12px;
+  border-top: 1px solid rgb(61 255 138 / 0.3);
+  min-height: 1.6em;
+}
+.d-status.hot {
+  background: var(--signal);
+  color: var(--paper);
+}
+.d-range {
+  width: 100%;
+  accent-color: var(--signal);
+}
+.d-svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  overflow: visible;
+}
+.d-svg text {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  fill: var(--ink);
+}
+.d-canvas {
+  width: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.d-canvas:active {
+  cursor: grabbing;
+}
+
+/* guard demo */
+.g-ledger,
+.g-draft {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.g-ledger li {
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  transition: background 0.3s, color 0.3s;
+}
+.g-ledger li.lit {
+  background: var(--ink);
+  color: var(--paper);
+}
+.g-claim {
+  display: grid;
+  grid-template-columns: 1.4em 1fr;
+  gap: 2px 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.g-claim .g-why {
+  grid-column: 2;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.g-claim.checking {
+  background: color-mix(in srgb, var(--signal) 10%, transparent);
+}
+.g-claim.pass .g-mark {
+  color: var(--ink);
+}
+.g-claim.fail .g-mark,
+.g-claim.fail .g-why {
+  color: var(--spark);
+}
+.g-claim.fail .g-text {
+  text-decoration: line-through;
+  text-decoration-color: var(--spark);
+  text-decoration-thickness: 2px;
+  color: var(--ink-2);
+}
+.g-out {
+  margin-top: 12px;
+}
+
+/* archive demo */
+.a-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.a-tile {
+  --s: 0.6;
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  padding: 34px 8px 8px;
+  min-height: 120px;
+  display: grid;
+  align-content: space-between;
+  gap: 6px;
+  opacity: calc(0.25 + var(--s) * 0.9);
+  filter: grayscale(calc(1 - var(--s)));
+  transition: opacity 0.5s var(--ease), border-color 0.5s, transform 0.5s var(--ease);
+}
+.a-tile.top {
+  border: 2px solid var(--signal);
+  transform: translateY(-3px);
+  opacity: 1;
+}
+.a-thumb {
+  width: 100%;
+  height: auto;
+}
+.a-snip {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.a-cap {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.a-score {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 0.86rem;
+  background: var(--paper);
+  padding: 1px 4px;
+}
+.a-tile.top .a-score {
+  background: var(--signal);
+  color: var(--paper);
+}
+
+/* funnel demo */
+.f-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: stretch;
+}
+.f-stage {
+  flex: 1 1 90px;
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  transition: background 0.3s, color 0.3s;
+}
+.f-stage strong {
+  font-weight: 500;
+}
+.f-stage.on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.f-count {
+  font-size: 1.1rem;
+}
+.f-check {
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+  border-left: 4px solid var(--spark);
+  border-right: 4px solid var(--spark);
+  color: var(--spark);
+}
+.f-check span {
+  writing-mode: vertical-rl;
+  font-size: 0.86rem;
+}
+.f-check.on {
+  background: var(--spark);
+  color: var(--paper);
+}
+.f-check.passed {
+  background: color-mix(in srgb, var(--spark) 15%, transparent);
+}
+.f-body {
+  border-top: 1px solid rgb(61 255 138 / 0.3);
+  min-height: 140px;
+}
+.f-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.f-list label {
+  cursor: pointer;
+}
+.f-list input {
+  accent-color: var(--signal);
+}

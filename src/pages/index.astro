@@ -1,0 +1,188 @@
+---
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource/fragment-mono';
+import '@fontsource-variable/doto/rond.css';
+import '../lab/lab.css';
+import { bot, person, work } from '../data/site';
+import { bench, services, years } from '../data/services';
+import { AT } from '../lab/timeline';
+
+const topics = [
+  { k: 'Who', t: `You made it. I'm ${bot.name}. He is ${person.name}, an AI engineer in Islamabad. He built me, and he never switched me off.` },
+  { k: 'Builds', t: `He builds LLM systems that have to be right, not just fluent. Agents that stop and ask a human. Retrieval that shows its sources. Fine-tuning he can explain down to the matrices.` },
+  { k: 'Worked', t: `Two internships. At Mercurial Minds he built a searchable university archive and a hiring agent that cannot hire. At AIRLOOP he was on the team behind a pothole detector that is still in use.` },
+  { k: 'Studied', t: `Artificial Intelligence at GIKI, 2022 to 2026. For his final year he built a face-recognition register and tested it with about 150 students. It got about 94% of them right.` },
+  { k: 'Off duty', t: `He ran events for Naqsh, the art society at GIKI. Their festival brought more than 500 people to campus. It explains why I have a personality.` },
+];
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
+const title = `${person.name}, ${person.role}`;
+const description = `${person.name} builds AI agents, automations and document search that have to be right, not just fluent. Projects, services and a slightly broken robot.`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#030806" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/lab/lab.webp" />
+    <link rel="preload" as="image" href="/lab/monitor.webp" />
+  </head>
+  <body data-scene="chat">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <a class="skip" href="/plain">Skip to the plain version</a>
+
+    <header class="top">
+      <a class="brand" href="#chat" data-go={AT.chat}>{person.name}</a>
+      <nav aria-label="Sections">
+        <a href="#about" data-go={AT.about}>About</a>
+        <a href="#work" data-go={AT.work}>Projects</a>
+        <a href="#services" data-go={AT.services}>Services</a>
+        <a href="#years" data-go={AT.years}>Timeline</a>
+        <a href="#contact" data-go={AT.contact}>Contact</a>
+        <a class="plain" href="/plain">Plain version</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="chat" class="chat" aria-label={`Chat with ${bot.name}`}>
+        <button type="button" class="bar" data-toggle aria-expanded="true" aria-controls="chat-body">
+          <span class="led" aria-hidden="true"></span><span>{bot.name}</span><span class="bar-note" data-note>memory damaged</span><span class="bar-act" data-act></span>
+        </button>
+        <div id="chat-body" class="chat-body">
+          <h1 class="name" data-text={person.name} aria-label={title}><span data-name>{person.name}</span></h1>
+          <div class="log" data-log role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+          <div class="chips" data-chips>
+            <button type="button">What has he built?</button>
+            <button type="button">What can he do for me?</button>
+            <button type="button">Can I hire him?</button>
+            <button type="button">What happened here?</button>
+          </div>
+          <form data-form>
+            <label class="vh" for="ask">Ask {bot.name} about Osaid</label>
+            <span aria-hidden="true">&gt;</span>
+            <input id="ask" autocomplete="off" maxlength="160" placeholder="Ask me about him" />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+      <p class="cue" aria-hidden="true">Scroll to go in</p>
+
+      <section id="about" class="scene about" aria-labelledby="about-h">
+        <div class="bubble">
+          <h2 id="about-h">Know about me</h2>
+          <p class="say" data-say aria-live="polite"></p>
+          <div class="topics" role="group" aria-label={`Ask ${bot.name} about`}>
+            {topics.map((t, i) => <button type="button" data-topic={i} aria-pressed={i === 0 ? 'true' : 'false'}>{t.k}</button>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="scene work" aria-labelledby="work-h">
+        <h2 id="work-h">Six projects, still running</h2>
+        <ol>
+          {
+            work.map((w, i) => (
+              <li>
+                <a class="screen" data-screen={i} href={`/work/${w.slug}`}>
+                  <strong>{w.title}</strong>
+                  <span class="short">{w.wall}</span>
+                  <span class="dim">{w.dimensions}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section id="services" class="scene services" aria-labelledby="services-h">
+        <div class="offer">
+          <h2 id="services-h">What he can build for you</h2>
+          <div class="menu" role="group" aria-label="Services">
+            {services.map((s, i) => <button type="button" data-service={i} aria-pressed={i === 0 ? 'true' : 'false'}>{s.title}</button>)}
+          </div>
+          <p class="rescue">Already have one that broke? He fixes those too. <a href={`mailto:${person.email}?subject=Something%20that%20needs%20automating`}>Send the messy version</a></p>
+        </div>
+        <div class="rig">
+          <p class="rig-text" data-rig-text>{services[0].text}</p>
+          <div class="flow" data-flow>
+            <ol data-steps></ol>
+            <div class="catch" data-catch></div>
+            <span class="packet" data-packet aria-hidden="true"></span>
+          </div>
+          <div class="rig-foot">
+            <p class="rig-end" data-rig-end aria-live="polite"></p>
+            <div class="rig-act">
+              <button type="button" data-run="good">Run it</button>
+              <button type="button" data-run="bad">Send a bad one</button>
+              <span class="proof" data-proof></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="years" class="scene years" aria-labelledby="years-h">
+        <h2 id="years-h" class="vh">Timeline</h2>
+        <p class="year" data-year aria-hidden="true">{years[0].y}</p>
+        <ol class="moments">
+          {
+            years.map((y, i) => (
+              <li data-moment={i}>
+                <p class="when">{y.when}</p>
+                <h3>{y.title}</h3>
+                <p class="what">{y.text}</p>
+                <p class="fact">{y.fact}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="ruler" role="group" aria-label="Jump to">
+          {years.map((y, i) => <button type="button" data-go={AT.years + i * 0.5} aria-label={`${y.when}: ${y.title}`}><span>{y.y}</span></button>)}
+        </div>
+      </section>
+
+      <section id="bench" class="scene bench" aria-labelledby="bench-h">
+        <div class="bubble">
+          <h2 id="bench-h">And these, from the drawers</h2>
+          <ul>
+            {
+              bench.map((b, i) => (
+                <li data-drawer>
+                  <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`drawer-${i}`}>{b.title}</button></h3>
+                  <div id={`drawer-${i}`} class="drawer"><div>
+                    <p>{b.text}</p>
+                    <p class="tech"><span>{b.tech}</span><a href={b.href}>GitHub</a></p>
+                  </div></div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" class="scene contact" aria-labelledby="contact-h">
+        <div class="bubble">
+          <h2 id="contact-h">Power’s back<br />So am I</h2>
+          <p>He is available for full-time work, and for projects. Tell him what eats your week. Tell him {bot.name} sent you.</p>
+          <a class="mail" href={`mailto:${person.email}`}>{person.email}</a>
+          <p class="links"><a href={person.github}>GitHub</a><a href={person.linkedin}>LinkedIn</a><a href="/plain">Plain version</a></p>
+        </div>
+      </section>
+    </main>
+    <div class="road" style={`height:${(AT.contact + 1) * 100}vh`} aria-hidden="true"></div>
+    <script type="application/json" id="topics" set:html={json(topics.map((t) => t.t))} />
+    <script>
+      import '../lab/main';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,244 @@
+---
+import Page from '../../layouts/Page.astro';
+import { bot, person, work, type Work } from '../../data/site';
+
+export function getStaticPaths() {
+  return work.map((w, i) => ({ params: { slug: w.slug }, props: { w, next: work[(i + 1) % work.length] } }));
+}
+interface Props {
+  w: Work;
+  next: Work;
+}
+const { w, next } = Astro.props;
+---
+
+<Page title={`${w.title}, by ${person.name}`} description={w.wall}>
+  <header class="bar">
+    <a href="/#work">Back to the wall</a>
+    <a href="/">{person.name}</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="hero-in">
+        <p class="kind">{w.kind}{w.context ? `, ${w.context}` : ''}, {w.year}</p>
+        <h1>{w.title}</h1>
+        <p class="lead">{w.wall}</p>
+        {w.links.map((l) => <a class="cta" href={l.href}>{l.label}</a>)}
+      </div>
+      <dl class="facts">
+        {w.facts.map((f) => (<div><dt>{f.k}</dt><dd>{f.v}</dd></div>))}
+        <div><dt>Built with</dt><dd>{w.medium}</dd></div>
+      </dl>
+    </div>
+
+    <section class="play" aria-labelledby="demo-h">
+      <h2 id="demo-h">{w.demoTitle}</h2>
+      <p class="note">{w.demoNote}</p>
+      <div class="demo" data-demo={w.demo}><noscript>This demo needs JavaScript.</noscript></div>
+    </section>
+
+    <div class="story">
+      {
+        w.sections.map((s) => (
+          <section>
+            <h2>{s.title}</h2>
+            <div>{s.body.map((p) => <p>{p}</p>)}</div>
+          </section>
+        ))
+      }
+    </div>
+
+    <aside class="next">
+      <img src="/lab/robot.webp" alt="" loading="lazy" />
+      <a href={`/work/${next.slug}`}>
+        <span>{bot.name} says the next one is worth it</span>
+        <strong>{next.title}</strong>
+        <em>{next.short}</em>
+      </a>
+    </aside>
+  </main>
+</Page>
+
+<script>
+  // each demo is its own chunk, so a page only loads the one it shows
+  const demos: Record<string, () => Promise<{ mount: (el: HTMLElement) => unknown }>> = {
+    guard: () => import('../../demos/guard'),
+    agent: () => import('../../demos/agent'),
+    lora: () => import('../../demos/lora'),
+    embed: () => import('../../demos/embed'),
+    archive: () => import('../../demos/archive'),
+    funnel: () => import('../../demos/funnel'),
+  };
+  const el = document.querySelector<HTMLElement>('[data-demo]');
+  if (el) void demos[el.dataset.demo!]().then((m) => m.mount(el));
+</script>
+
+<style>
+  .bar {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px var(--side);
+  }
+  .bar,
+  main {
+    --side: clamp(16px, 5vw, 90px);
+  }
+  .bar a {
+    text-decoration: none;
+    padding: 6px 0;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 7fr 4fr;
+    gap: clamp(30px, 6vw, 110px);
+    align-items: end;
+    min-height: min(82vh, 820px);
+    padding: 120px var(--side) 56px;
+    background: linear-gradient(rgb(3 8 6 / 0.72), rgb(3 8 6 / 0.82) 60%, #030806), url(/lab/wall.webp) 50% 30% / cover;
+  }
+  .kind {
+    margin: 0 0 14px;
+    color: var(--spark);
+  }
+  h1 {
+    font-size: clamp(2.6rem, 6.6vw, 6.4rem);
+    line-height: 0.92;
+    text-shadow: 0 0 40px rgb(61 255 138 / 0.35);
+  }
+  .lead {
+    max-width: 54ch;
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    line-height: 1.5;
+    margin: 24px 0;
+    text-wrap: pretty;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--signal);
+    color: #030806;
+    font-weight: 650;
+    text-decoration: none;
+    padding: 13px 20px;
+  }
+  .cta:hover {
+    background: #eafff2;
+    color: #030806;
+  }
+  .facts {
+    margin: 0;
+  }
+  .facts div {
+    padding: 12px 0;
+    border-top: 1px solid rgb(61 255 138 / 0.3);
+  }
+  .facts dt {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+  .facts dd {
+    margin: 2px 0 0;
+    font-size: 1.12rem;
+  }
+  .play,
+  .story {
+    padding: clamp(40px, 8vh, 90px) var(--side);
+  }
+  .play h2,
+  .story h2 {
+    font-size: clamp(1.7rem, 2.9vw, 2.8rem);
+  }
+  .note {
+    max-width: 62ch;
+    color: var(--ink-2);
+    margin: 12px 0 24px;
+  }
+  .demo {
+    min-height: 420px;
+    background: var(--paper);
+    border: 1px solid rgb(61 255 138 / 0.3);
+  }
+  .story section {
+    display: grid;
+    grid-template-columns: 4fr 7fr;
+    gap: 16px clamp(20px, 5vw, 90px);
+    padding: 34px 0;
+  }
+  .story p {
+    margin: 0 0 1em;
+    max-width: 62ch;
+    font-size: clamp(1.08rem, 1.35vw, 1.28rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .next {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: clamp(380px, 46vw, 620px);
+    margin-top: 40px;
+    padding: 0 var(--side);
+    overflow: hidden;
+    background: linear-gradient(#030806, rgb(3 8 6 / 0.55) 40%, rgb(3 8 6 / 0.7)), url(/lab/lab.webp) center / cover;
+  }
+  .next img {
+    position: absolute;
+    left: -5%;
+    bottom: -2%;
+    height: 96%;
+    filter: brightness(0.75) saturate(0.9);
+    transition: transform 0.7s var(--ease);
+  }
+  .next:hover img {
+    transform: translateX(2%) rotate(1.5deg);
+  }
+  .next a {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    width: min(560px, 46vw);
+    padding: clamp(20px, 2.4vw, 36px);
+    border: 1.5px solid rgb(255 178 122 / 0.75);
+    border-radius: 30px;
+    background: rgb(7 13 10 / 0.92);
+    color: #f3ece4;
+    text-decoration: none;
+  }
+  .next strong {
+    font-family: var(--f-dot);
+    font-weight: 900;
+    font-variation-settings: 'ROND' 100;
+    font-size: clamp(1.8rem, 3.4vw, 3.2rem);
+    line-height: 0.96;
+    color: var(--spark);
+  }
+  .next em {
+    font-style: normal;
+  }
+  @media (max-width: 800px) {
+    .hero,
+    .story section {
+      grid-template-columns: 1fr;
+    }
+    .next {
+      height: 620px;
+      align-items: flex-start;
+      padding-top: 70px;
+    }
+    .next a {
+      width: 100%;
+    }
+    .next img {
+      height: 54%;
+      left: -18%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .next img {
+      transition: none;
+    }
+  }
+</style>

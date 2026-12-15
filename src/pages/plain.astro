@@ -1,0 +1,199 @@
+---
+// The short way round: no WebGL, no scripts, no motion. Everything on one page.
+import Page from '../layouts/Page.astro';
+import { bench, services } from '../data/services';
+import { person, statement, work, experience, skills, resumePdf } from '../data/site';
+---
+
+<Page title={`${person.name}, ${person.role}: plain version`} description={`${person.name}, ${person.role}: experience, projects with measured results, services, skills and contact on one plain page.`}>
+  <main>
+      <header>
+        <p class="top">
+          <a href="/">Back to the lab</a>
+        </p>
+        <h1>{person.name}</h1>
+        <p class="role">{person.role} · {person.location} · <strong>{person.availability}, and for projects</strong></p>
+        <p class="contact">
+          <a href={`mailto:${person.email}`}>{person.email}</a>
+          <a href={person.github}>GitHub</a>
+          <a href={person.linkedin}>LinkedIn</a>
+          {resumePdf && <a href={resumePdf} download>CV (PDF)</a>}
+        </p>
+        <p class="lead">{statement.lead}</p>
+      </header>
+
+      <section>
+        <h2>Experience</h2>
+        {
+          experience.map((e) => (
+            <article>
+              <h3>
+                {e.role}, {e.org} <span class="when">{e.when}</span>
+              </h3>
+              <ul>
+                {e.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        {
+          work.map((w) => (
+            <article>
+              <h3>
+                <a href={`/work/${w.slug}`}>{w.title}</a> <span class="when">{w.kind}{w.context ? `, ${w.context}` : ''} · {w.year}</span>
+              </h3>
+              <p>{w.wall}</p>
+              <p class="metric">{w.dimensions}</p>
+              <p class="stack">{w.medium}</p>
+              {w.links.map((l) => (
+                <p class="stack">
+                  <a href={l.href}>{l.href.replace('https://', '')}</a>
+                </p>
+              ))}
+            </article>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Services</h2>
+        {
+          services.map((s) => (
+            <article>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <p class="stack">Built before: {s.proof.map((l, i) => (<>{i > 0 && ', '}<a href={l.href}>{l.label}</a></>))}</p>
+            </article>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Smaller builds</h2>
+        {
+          bench.map((b) => (
+            <article>
+              <h3><a href={b.href}>{b.title}</a></h3>
+              <p>{b.text}</p>
+              <p class="stack">{b.tech}</p>
+            </article>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <dl>
+          {
+            skills.map((s) => (
+              <>
+                <dt>{s.k}</dt>
+                <dd>{s.v}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <p>{person.education}</p>
+        <p class="stack">Event Coordinator, Naqsh Art Society (2025–2026): organised 4 annual events including Irtiqa, an all-Pakistan art, fashion and mime festival with 500+ participants.</p>
+      </section>
+    </main>
+</Page>
+
+<style>
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 20px 96px;
+  }
+  .top {
+    margin: 0 0 44px;
+  }
+  h1 {
+    font-size: clamp(2.3rem, 7vw, 3.9rem);
+    margin-bottom: 14px;
+  }
+  .role {
+    margin: 0 0 8px;
+  }
+  .role strong {
+    color: var(--signal);
+    font-weight: 500;
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0 0 24px;
+  }
+  .lead {
+    font-size: 1.2rem;
+  }
+  section {
+    margin-top: 52px;
+  }
+  h2 {
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+  }
+  article {
+    padding: 14px 0;
+    border-bottom: 1px solid rgb(61 255 138 / 0.2);
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 0 0 4px;
+  }
+  .when {
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+  article p {
+    margin: 0 0 4px;
+  }
+  .metric {
+    color: var(--signal);
+  }
+  .stack {
+    color: var(--ink-2);
+    font-size: 0.96rem;
+  }
+  ul {
+    margin: 4px 0 0;
+    padding-left: 1.1em;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 18px;
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 560px) {
+    dl {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    dd {
+      margin-bottom: 8px;
+    }
+  }
+  @media print {
+    .top {
+      display: none;
+    }
+  }
+</style>
