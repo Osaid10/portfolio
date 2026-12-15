@@ -53,8 +53,8 @@ export function mount(root: HTMLElement) {
   const progress = h('span', { class: 'mono', text: 'tasks 0 / 22' });
   bar.append(run, h('span', { class: 'grow' }), progress);
   const ask = h('div', { class: 'd-status', 'aria-live': 'assertive', text: 'Idle. Nothing happens without a run.' });
-  const hours = h('div', { class: 'd-pane' }, h('h4', { text: 'HR coordination time per hire' }), h('div', { class: 'd-stat' }, h('span', { text: 'By hand' }), h('strong', { text: '15–20 h' })), h('div', { class: 'd-stat' }, h('span', { text: 'With the agent (simulated)' }), h('strong', { text: 'under 5 h' })));
-  root.append(h('div', { class: 'd-wrap' }, bar, h('div', { class: 'd-pane' }, svg), h('div', { class: 'd-split' }, h('div', { class: 'd-pane' }, h('h4', { text: 'Trace' }), log), hours), ask));
+  const hours = h('div', { class: 'd-pane' }, h('h3', { text: 'HR coordination time per hire' }), h('div', { class: 'd-stat' }, h('span', { text: 'By hand' }), h('strong', { text: '15–20 h' })), h('div', { class: 'd-stat' }, h('span', { text: 'With the agent (simulated)' }), h('strong', { text: 'under 5 h' })));
+  root.append(h('div', { class: 'd-wrap' }, bar, h('div', { class: 'd-pane' }, svg), h('div', { class: 'd-split' }, h('div', { class: 'd-pane' }, h('h3', { text: 'Trace' }), log), hours), ask));
 
   const light = (k: string | null) => {
     for (const [n, el] of Object.entries(nodeEls)) {

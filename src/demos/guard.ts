@@ -47,8 +47,8 @@ export function mount(root: HTMLElement) {
   const split = h(
     'div',
     { class: 'd-split' },
-    h('div', { class: 'd-pane' }, h('h4', { text: 'Model draft (résumé lines)' }), draft, out),
-    h('div', { class: 'd-pane' }, h('h4', { text: 'Ledger of verified facts' }), ledger),
+    h('div', { class: 'd-pane' }, h('h3', { text: 'Model draft (résumé lines)' }), draft, out),
+    h('div', { class: 'd-pane' }, h('h3', { text: 'Ledger of verified facts' }), ledger),
   );
   root.append(h('div', { class: 'd-wrap' }, bar, split, status));
 

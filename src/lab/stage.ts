@@ -62,16 +62,19 @@ export async function createStage(canvas: HTMLCanvasElement, words: string[], re
     const s = gl.createShader(type)!;
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) ?? 'shader');
     return s;
   };
-  const program = (vs: string, fs: string) => {
+  // asking for a status too early freezes the page, so wait until the driver says it has finished
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  const program = async (vs: string, fs: string) => {
     const p = gl.createProgram()!;
-    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
-    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    const v = compile(gl.VERTEX_SHADER, vs), f = compile(gl.FRAGMENT_SHADER, fs);
+    gl.attachShader(p, v);
+    gl.attachShader(p, f);
     gl.bindAttribLocation(p, 0, 'a');
     gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? 'link');
+    while (parallel && !gl.isContextLost() && !gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR)) await new Promise((r) => setTimeout(r, 16));
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(f) || gl.getShaderInfoLog(v) || gl.getProgramInfoLog(p) || 'link');
     const u: Record<string, WebGLUniformLocation> = {};
     for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
       const n = gl.getActiveUniform(p, i)!.name;
@@ -79,8 +82,8 @@ export async function createStage(canvas: HTMLCanvasElement, words: string[], re
     }
     return { p, u };
   };
-  const room = program(QUAD, ROOM), mon = program(MON_VS, MON), bot = program(BOT_VS, BOT);
-  const wall = program(QUAD, WALL), flood = program(QUAD, FLOOD), post = program(QUAD, POST);
+  type Program = Awaited<ReturnType<typeof program>>;
+  const first = Promise.all([program(QUAD, ROOM), program(MON_VS, MON), program(QUAD, POST)]);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
@@ -104,6 +107,11 @@ export async function createStage(canvas: HTMLCanvasElement, words: string[], re
     return texture(await createImageBitmap(img, { premultiplyAlpha: 'none' }), mip);
   };
   const [tLab, tDepth, tMon] = await Promise.all([load('lab'), load('lab-depth', false), load('monitor')]);
+  const [room, mon, post] = await first;
+  let bot: Program | null = null, wall: Program | null = null, flood: Program | null = null;
+  void program(QUAD, FLOOD).then((p) => (flood = p));
+  void program(BOT_VS, BOT).then((p) => (bot = p));
+  void program(QUAD, WALL).then((p) => (wall = p));
   // everything past the first slide arrives after it is already on screen
   const blank = texture(new ImageData(1, 1));
   let tBot = blank, tBotD = blank, tWall = blank, tFace = blank, tOn = blank;
@@ -187,7 +195,7 @@ export async function createStage(canvas: HTMLCanvasElement, words: string[], re
     cam.wy = H * 0.5 - mix(CY, cy, dive) * cam.ws - mouse.ly * 8;
   };
 
-  const use = (pr: ReturnType<typeof program>, tex: [string, WebGLTexture][]) => {
+  const use = (pr: Program, tex: [string, WebGLTexture][]) => {
     gl.useProgram(pr.p);
     tex.concat([['uAtlas', tAtlas], ['uMsg', tMsg]]).forEach(([n, t], i) => {
       if (!pr.u[n]) return;
@@ -253,7 +261,7 @@ export async function createStage(canvas: HTMLCanvasElement, words: string[], re
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.disable(gl.BLEND);
-    if (fl >= 0.999) {
+    if (fl >= 0.999 && flood) {
       // nothing behind the code can be seen
     } else if (!inWall) {
       const k = use(room, [['uLab', tLab], ['uDepth', tDepth], ['uLabOn', tOn]]);
@@ -270,7 +278,7 @@ export async function createStage(canvas: HTMLCanvasElement, words: string[], re
       k.f1('uPower', finale ? power : 0);
       gl.uniformMatrix3fv(room.u.uH, false, hRoom);
       draw();
-    } else {
+    } else if (wall) {
       const k = use(wall, [['uLab', tWall]]);
       k.f1('uScale', cam.ws);
       k.f2('uAnchor', cam.wx, cam.wy);
@@ -296,7 +304,7 @@ export async function createStage(canvas: HTMLCanvasElement, words: string[], re
     const wantBot = (u > SWAP && u < AT.about + SWAP) || u > 6.66 ? 1 : 0;
     if (wantBot && bot01 < 0.02) waveT = time + 0.55;
     bot01 += (wantBot - bot01) * ease(wantBot ? 4.2 : 6);
-    if (!inWall && bot01 > 0.004) {
+    if (bot && !inWall && bot01 > 0.004) {
       const since = time - waveT;
       const hello = since > 0 && since < 2.6 ? Math.sin(since * 7.2) * Math.sin((since / 2.6) * Math.PI) : 0;
       wave += (hello * 0.2 + Math.sin(time * 0.9) * 0.012 - wave) * ease(14);
@@ -327,7 +335,7 @@ export async function createStage(canvas: HTMLCanvasElement, words: string[], re
       k.f1('uAlpha', reduced ? bot01 : 1);
       draw();
     }
-    if (fl > 0.002) {
+    if (flood && fl > 0.002) {
       const k = use(flood, []);
       k.f1('uAmt', Math.min(1, fl));
       k.f1('uLow', smooth(3.66, 3.95, u) * (1 - smooth(6.25, 6.55, u)));

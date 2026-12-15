@@ -136,6 +136,9 @@ body:not([data-scene='chat']) .brand,
   overflow: hidden;
   transform-origin: 0 0;
 }
+.chat:not(.placed) {
+  visibility: hidden; /* until it knows where the monitor is */
+}
 .chat.docked {
   transition: left 0.7s var(--out), top 0.7s var(--out), width 0.7s var(--out), height 0.7s var(--out);
   background: rgb(4 14 9 / 0.94);
@@ -311,6 +314,13 @@ form button {
 }
 form button:hover {
   background: #eafff2;
+}
+.nojs {
+  position: fixed;
+  z-index: 9;
+  inset: 40% 0 auto;
+  text-align: center;
+  font-size: 1.3rem;
 }
 .cue {
   position: fixed;

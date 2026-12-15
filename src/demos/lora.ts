@@ -33,7 +33,7 @@ export function mount(root: HTMLElement) {
   const left = h(
     'div',
     { class: 'd-pane' },
-    h('h4', { text: 'Rank r' }),
+    h('h3', { text: 'Rank r' }),
     rankOut,
     h('div', { style: 'margin:16px 0 18px' }, range),
     h('div', { class: 'd-stat' }, h('span', { text: 'Trainable weights' }), params),
@@ -80,7 +80,7 @@ export function mount(root: HTMLElement) {
     return c;
   });
 
-  const right = h('div', { class: 'd-pane' }, h('h4', { text: 'ΔW = B·A' }), mat, h('h4', { text: 'Perplexity by rank', style: 'margin-top:18px' }), chart);
+  const right = h('div', { class: 'd-pane' }, h('h3', { text: 'ΔW = B·A' }), mat, h('h3', { text: 'Perplexity by rank', style: 'margin-top:18px' }), chart);
 
   const update = () => {
     const i = Number(range.value);

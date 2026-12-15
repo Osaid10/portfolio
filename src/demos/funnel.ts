@@ -63,7 +63,7 @@ export function mount(root: HTMLElement) {
       const back = h('button', { class: 'btn btn--ghost', type: 'button', text: labels[1], style: 'margin-left:6px' });
       ok.addEventListener('click', () => resolve(boxes.filter(([, b]) => b.checked).map(([c]) => c)));
       back.addEventListener('click', () => resolve(null));
-      stage.append(h('h4', { text: title }), ul, h('div', { style: 'margin-top:12px' }, ok, back));
+      stage.append(h('h3', { text: title }), ul, h('div', { style: 'margin-top:12px' }, ok, back));
       ok.focus();
     });
   }

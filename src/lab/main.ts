@@ -381,6 +381,7 @@ async function boot() {
     console.error(e);
   }
   place();
+  chat.classList.add('placed');
   addEventListener('resize', place);
   stage?.onFrame(() => {
     if (!docked) place();
