@@ -11,7 +11,7 @@ export const person = {
   github: 'https://github.com/Osaid10',
   linkedin: 'https://www.linkedin.com/in/osaid-khan-afridi/',
   availability: 'On contract at Aerox Solutions · open to full-time roles',
-  tagline: 'AI engineer · BS AI, GIKI 2026 · open to remote roles, or relocating with visa sponsorship',
+  tagline: 'AI engineer · BS AI, GIKI 2026 · open to work: onsite, remote or relocating',
   education: 'BS Artificial Intelligence, GIKI, 2022–2026',
 };
 
