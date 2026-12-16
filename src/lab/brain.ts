@@ -1,6 +1,6 @@
 // The assistant's memory. Scripted, not a live model: every fact comes from src/data/site.ts (Osaid's CV).
 import { bench, services } from '../data/services';
-import { bot, experience, person, skills, work } from '../data/site';
+import { bot, experience, person, resumePdf, skills, work } from '../data/site';
 
 const p = (slug: string) => work.find((w) => w.slug === slug)!;
 export type Reply = { text: string; links?: { label: string; href: string }[]; go?: 'about' | 'work' | 'services' | 'bench' };
@@ -13,6 +13,7 @@ const offer = (id: string): Reply => {
 };
 
 const INTENTS: Intent[] = [
+  { re: /\b(student|degree|graduat\w*|junior|senior|fresher)\b|years?\b.{0,14}\bexperience|how (much|long|many).{0,24}\b(experience|working)/, say: () => ({ text: `He graduated in June 2026 with a BS in Artificial Intelligence from GIKI. Since then: a contract role at Aerox Solutions (Nov 2026 – now), after internships at Mercurial Minds (Jul–Sep 2026) and AIRLOOP (Jun–Aug 2025).` }) },
   { re: /\b(price|pricing|cost|rate|rates|charge|budget|how much)\b/, say: () => ({ text: `It depends on the mess. Send him the process that eats your week and he will tell you what it takes, or that it is not worth automating.`, links: [{ label: person.email, href: `mailto:${person.email}` }] }) },
   { re: /\b(service|offer|freelanc|for me|for us|for my|help (me|us)|my (business|company|team|agency|shop))/, say: () => ({ text: `${services.map((s) => s.title).join('; ')}. Each one is running further down, and you can try to break it.`, go: 'services' }) },
   { re: /\b(crm|lead|leads|sales|hubspot|pipedrive|leadgen)\b/, say: () => offer('crm') },
@@ -27,11 +28,11 @@ const INTENTS: Intent[] = [
   { re: /\b(archive|multimodal|clip|scrap)/, say: () => ({ text: `He scraped a university archive, all 3,368 reachable pages, then embedded 13,933 text chunks and 4,253 images so you can ask it questions. The vision model that answers runs fully locally.`, links: [study('multimodal-archive')] }) },
   { re: /\b(hiring (agent|funnel)|recruit.*agent|funnel|human.?in)/, say: () => ({ text: `A hiring agent that cannot hire. Six stages, and it stops dead at two checkpoints until a human decides. I respect that.`, links: [study('hiring-funnel')] }) },
   { re: /\brag\b|retriev|chunk|vector|embedding/, say: () => ({ text: `RAG shows up in two of his projects: the onboarding agent reads policy PDFs through ChromaDB, and the university archive searches text and images together with CLIP.`, links: [study('multimodal-archive'), study('onboarding-agent')] }) },
-  { re: /\b(hire|available|availab|free|start|notice|full.?time|looking for)/, say: () => ({ text: `Yes. He is available for full-time work now, and for projects. Please take him. Email is the fastest way in.`, links: [{ label: person.email, href: `mailto:${person.email}` }] }) },
-  { re: /\b(phone|number|whatsapp|call him)/, say: () => ({ text: `His number is not on this site. Email him and he will send it.`, links: [{ label: person.email, href: `mailto:${person.email}` }] }) },
+  { re: /\b(hire|hiring him|available|availab|free|start|notice|full.?time|looking for|relocat|visa|sponsor|remote)/, say: () => ({ text: `Yes. He's on contract at Aerox Solutions and open to full-time roles, remote or relocating with visa sponsorship, and to projects. Email is the fastest way in.`, links: [{ label: person.email, href: `mailto:${person.email}` }] }) },
+  { re: /\b(phone|number|whatsapp|call him)/, say: () => ({ text: resumePdf ? `It is at the top of his CV. Email works too.` : `Email him and he will send it.`, links: [...(resumePdf ? [{ label: 'Download CV', href: resumePdf }] : []), { label: person.email, href: `mailto:${person.email}` }] }) },
   { re: /\b(contact|email|e-mail|mail|reach|linkedin|github|message)/, say: () => ({ text: `All three of these lines still work.`, links: [{ label: 'Email', href: `mailto:${person.email}` }, { label: 'GitHub', href: person.github }, { label: 'LinkedIn', href: person.linkedin }] }) },
-  { re: /\b(cv|resume|résumé|plain|boring)/, say: () => ({ text: `There is a plain version with no robots in it. It reads in about a minute.`, links: [{ label: 'Open the plain version', href: '/plain' }] }) },
-  { re: /\b(experience|intern|worked|work at|job|jobs|compan|mercurial|airloop)/, say: () => ({ text: `Two internships. ${experience[0].org}, ${experience[0].when}: the university archive, the hiring agent and text-to-speech benchmarks. ${experience[1].org}, ${experience[1].when}: on the team behind a pothole detector that is still in use.` }) },
+  { re: /\b(cv|resume|résumé|plain|boring)/, say: () => ({ text: `${resumePdf ? 'His CV is one click away. ' : ''}There is also a plain version of this site, with no robots in it.`, links: [...(resumePdf ? [{ label: 'Download CV', href: resumePdf }] : []), { label: 'Open the plain version', href: '/plain' }] }) },
+  { re: /\b(experience|intern|worked|work at|job|jobs|compan|aerox|mercurial|airloop|contract)/, say: () => ({ text: `${experience[0].org}, ${experience[0].when}, on contract: he built LeadGen, which the client uses and now sells to other companies. Before that, two internships. ${experience[1].org}, ${experience[1].when}: the university archive, the hiring agent and text-to-speech benchmarks. ${experience[2].org}, ${experience[2].when}: on the team behind a pothole detector that is still in use.` }) },
   { re: /\b(built|build|project|made|portfolio|show me|work)/, say: () => ({ text: `Six things I can still read: ${work.map((w) => w.title).join('; ')}. They are on the wall further down.`, go: 'work' }) },
   { re: /\b(skill|stack|tech|tools|language|python|pytorch|know how|good at)/, say: () => ({ text: `${skills[0].v}. PyTorch and Transformers for models. LangGraph, LangChain and ChromaDB for agents and retrieval. FastAPI and Docker to ship it.` }) },
   { re: /\b(stud|degree|universit|giki|educat|college|graduat)/, say: () => ({ text: `${person.education}.` }) },

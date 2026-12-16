@@ -128,9 +128,9 @@ function place() {
   }
   const s = stage?.screen();
   if (!s || small) {
-    const w = small ? W - 24 : Math.min(860, W * 0.62), h = Math.min(small ? H * 0.64 : H * 0.6, 560);
-    set((W - w) / 2, H * 0.47 - h / 2, w, h);
-    st.setProperty('--name', `${((w - 34) / 17 / 0.62).toFixed(1)}px`);
+    const w = small ? W - 24 : Math.min(860, W * 0.62), h = small ? Math.min(H - 130, 660) : Math.min(H * 0.6, 560);
+    set((W - w) / 2, small ? 66 : H * 0.47 - h / 2, w, h);
+    st.setProperty('--name', `${((w - 34) / (small ? 10 : 17) / 0.62).toFixed(1)}px`); // two lines on a phone
     st.transform = st.fontSize = '';
   } else {
     set(s.x, s.y, s.w, s.h);
@@ -198,6 +198,11 @@ function go(u: number) {
     onComplete: () => (moving = false),
   });
 }
+const menu = $<HTMLButtonElement>('[data-menu]');
+const openMenu = (open: boolean) => menu.setAttribute('aria-expanded', String(open));
+menu.addEventListener('click', () => openMenu(menu.getAttribute('aria-expanded') !== 'true'));
+addEventListener('click', (e) => !(e.target as Element).closest('[data-menu]') && openMenu(false));
+addEventListener('keydown', (e) => e.key === 'Escape' && openMenu(false));
 $$('[data-go]').forEach((a) =>
   a.addEventListener('click', (e) => {
     e.preventDefault();
@@ -321,6 +326,7 @@ async function showMoment(i: number) {
   moments.forEach((m, k) => m.classList.toggle('on', k === i));
   ticks.forEach((t, k) => (k === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
   const to = years[i].y;
+  yearEl.style.setProperty('--chars', String(Math.max(4, to.length)));
   for (let n = 0; n < (reduced ? 0 : 9); n++) {
     if (moment !== i) return;
     yearEl.textContent = [...to].map((c, k) => (n > 3 + k * 1.5 ? c : noise())).join('');
@@ -363,7 +369,6 @@ function tick(now: number) {
     else if (!busy && stage) stage.state.talk = 0;
   }
   if (scene === 'years') void showMoment(Math.min(years.length - 1, Math.max(0, Math.round((u - AT.years) / YEAR_STEP))));
-  document.body.dataset.power = (stage ? stage.state.on : scene === 'contact') ? 'on' : 'off';
   if (u > 0.08 !== docked) {
     docked = !docked;
     openDock = false;
@@ -401,16 +406,16 @@ async function boot() {
     const t0 = performance.now();
     await new Promise<void>((done) => {
       const f = (now: number) => {
-        const t = (now - t0) / 1500;
+        const t = (now - t0) / (isTall() ? 900 : 1500);
         nameEl.textContent = [...name].map((c, i) => (c === ' ' ? ' ' : t > 0.25 + (i / name.length) * 0.7 ? c : noise())).join('');
         if (t < 1) requestAnimationFrame(f);
         else done();
       };
       requestAnimationFrame(f);
     });
-    stage?.glitch(1);
+    if (!isTall()) stage?.glitch(1);
   }
   nameEl.textContent = name;
-  await answer({ text: `AI engineer. I'm ${bot.name}, the assistant he built for this lab. Most of my memory is gone, but the part about him still works. Ask me something.` });
+  await answer({ text: `I'm ${bot.name}, the assistant he built for this lab. Most of my memory is gone, but the part about him still works. Ask me something.` });
 }
 void boot();

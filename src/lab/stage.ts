@@ -161,7 +161,7 @@ export async function createStage(canvas: HTMLCanvasElement, words: string[], re
   const hWall = WALL_SCREENS.flatMap((q) => colMajor(invert(squareTo(q))));
 
   /* ---- state */
-  const S = { on: false, u: 0, talk: 0, hover: -1, dive: 0, diveTo: -1, glitch: 0 };
+  const S = { u: 0, talk: 0, hover: -1, dive: 0, diveTo: -1, glitch: 0 };
   const mouse = { x: innerWidth / 2, y: innerHeight * 0.4, sx: innerWidth / 2, sy: innerHeight * 0.4, lx: 0, ly: 0 };
   const pulse = { x: 0, y: 0, t: -9 };
   const lit = new Float32Array(6);
@@ -256,7 +256,6 @@ export async function createStage(canvas: HTMLCanvasElement, words: string[], re
     const pt = powerT < 0 ? -1 : (time - powerT) * (reduced ? 9 : 1);
     const tubes = pt < 0 ? 0 : pt < 1.5 ? (Math.sin(pt * 41) + Math.sin(pt * 17) > 0.7 ? 0.75 : 0.06) * smooth(0.2, 0.5, pt) : 1;
     power += (tubes - power) * ease(pt < 1.5 ? 34 : 5);
-    S.on = pt > 1.4;
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
     gl.viewport(0, 0, canvas.width, canvas.height);

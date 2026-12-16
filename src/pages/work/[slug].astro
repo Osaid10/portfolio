@@ -24,6 +24,7 @@ const { w, next } = Astro.props;
         <h1>{w.title}</h1>
         <p class="lead">{w.wall}</p>
         {w.links.map((l) => <a class="cta" href={l.href}>{l.label}</a>)}
+        {w.note && <p class="private">{w.note}</p>}
       </div>
       <dl class="facts">
         {w.facts.map((f) => (<div><dt>{f.k}</dt><dd>{f.v}</dd></div>))}
@@ -114,6 +115,10 @@ const { w, next } = Astro.props;
     line-height: 1.5;
     margin: 24px 0;
     text-wrap: pretty;
+  }
+  .private {
+    margin: 0;
+    color: var(--ink-2);
   }
   .cta {
     display: inline-block;

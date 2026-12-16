@@ -9,6 +9,7 @@ export type Service = {
   id: string;
   title: string;
   text: string;
+  mine?: string; // the same in Osaid's own voice, for the plain page
   steps: string[];
   check: number; // the step that decides
   caught: string; // where a bad one goes
@@ -33,6 +34,7 @@ export const services: Service[] = [
     id: 'crm',
     title: 'CRM and leads',
     text: 'He connects your CRM to everything around it. Leads are captured, checked, looked up, scored and passed to the right person, and the junk never gets in.',
+    mine: 'I connect your CRM to everything around it. Leads are captured, checked, looked up, scored and passed to the right person, and the junk never gets in.',
     steps: ['Form sent', 'Email valid?', 'Look up the company', 'Model scores it', 'Sales gets a ping'],
     check: 1,
     caught: 'Kept, with the reason',
@@ -88,16 +90,16 @@ export const services: Service[] = [
 
 export const years = [
   { y: '2022', when: '2022', title: 'Starts at GIKI', text: 'Four years of a BS in Artificial Intelligence begin here. This is as far back as my memory goes.', fact: 'BS Artificial Intelligence, 2022 to 2026' },
-  { y: '2025', when: 'Jun to Aug 2025', title: 'AI Intern, AIRLOOP', text: 'He joins the team behind a pothole detector. He prepares and labels the training footage, then helps test and deploy it. He also helps build the pipelines that bring CSV, XML, API and database data into one place.', fact: '~90% accuracy, ~100 km of road, still in use' },
-  { y: '2026', when: 'Final year', title: 'Two systems and a festival', text: 'A face-recognition register, tested with real students. A capstone agent that runs employee onboarding. And four art events a year with Naqsh, including Irtiqa, which brought people in from all over Pakistan.', fact: '~94% recognition, ~150 students, 500+ festival guests' },
-  { y: '2026', when: 'Jul to Sep 2026', title: 'Agentic AI Intern, Mercurial Minds', text: 'He archives an entire university website, then teaches it to answer questions with text and photographs. He builds the hiring agent that cannot hire. He tests three text-to-speech engines and keeps the most accurate one.', fact: '3,368 pages, 13,933 text chunks, 4,253 images' },
-  { y: 'Now', when: 'Islamabad, GMT+5', title: 'Graduated, and free', text: 'Available for full-time work, and for projects like the ones you just broke. I have told everyone I can reach. So far that is you.', fact: 'Online during US and European hours every day' },
+  { y: '2025', when: 'Jun to Aug 2025', title: 'AI Intern, AIRLOOP', text: 'He joined the team behind a pothole detector. He prepared and labelled the training footage, then helped test and deploy it. He also helped build the pipelines that bring CSV, XML, API and database data into one place.', fact: '~90% accuracy, ~100 km of road, still in use' },
+  { y: '2025–26', when: 'Final year', title: 'Two systems and a festival', text: 'A face-recognition register, tested with real students. A capstone agent that runs employee onboarding. And four art events a year with Naqsh, including Irtiqa, which brought people in from all over Pakistan.', fact: '~94% recognition, ~150 students, 500+ festival guests' },
+  { y: '2026', when: 'Jul to Sep 2026', title: 'Agentic AI Intern, Mercurial Minds', text: 'He archived an entire university website, then taught it to answer questions with text and photographs. He built the hiring agent that cannot hire. He tested three text-to-speech engines and kept the most accurate one.', fact: '3,368 pages, 13,933 text chunks, 4,253 images' },
+  { y: 'Now', when: 'Nov 2026 – now · Islamabad, GMT+5', title: 'AI Automation Engineer, Aerox Solutions', text: 'He builds LeadGen for an agency: it finds companies that need their services, drafts outreach only from facts it can show, and sends nothing without a person\'s approval. The client uses it and now sells it to other companies. He is still open to full-time roles.', fact: 'Open to full-time roles · online during US and European hours' },
 ];
 
-export const bench = [
-  { title: 'LeadGen', text: 'Finds businesses that show signs of needing help, checks their email address and drafts a first message from facts on their own website. Nothing is sent until a person approves it, and an opt-out is permanent.', tech: 'Python, local or cloud LLM, SQLite', href: gh('leadgen') },
+export const bench: { title: string; text: string; mine?: string; tech: string; href: string }[] = [
+  { title: 'LeadGen', text: 'Built for Aerox Solutions, which uses it and sells it to other companies. It finds businesses that show signs of needing help, checks their email address and drafts a first message from facts it can show. Nothing is sent until a person approves it, and an opt-out is permanent.', tech: 'Python, local or cloud LLM, SQLite', href: gh('leadgen') },
   { title: 'n8n Automation Suite', text: 'Lead routing, invoice extraction and support triage. Every outside call retries, every failure is kept with its full data, and a reply it cannot back up is never sent automatically.', tech: 'n8n, Gemini, Slack, Google Sheets', href: gh('n8n-automation-suite') },
-  { title: 'Report Team', text: 'A planner, researchers, a writer and a critic that turn a topic into a cited report. Then he tested it against one agent working alone: about the same score, at 4.9 times the cost. He published that too.', tech: 'LangGraph, human approval, evaluation', href: gh('multi-agent-research-report-team') },
+  { title: 'Report Team', text: 'A planner, researchers, a writer and a critic that turn a topic into a cited report. Then he tested it against one agent working alone: about the same score, at 4.9 times the cost. He published that too.', mine: 'A planner, researchers, a writer and a critic that turn a topic into a cited report. Then I tested it against one agent working alone: about the same score, at 4.9 times the cost. I published that too.', tech: 'LangGraph, human approval, evaluation', href: gh('multi-agent-research-report-team') },
   { title: 'DocuMind', text: 'Ask your PDFs, Word files and notes a question. The answer comes with the page it was found on, and no file ever leaves your computer.', tech: 'ChromaDB, Sentence Transformers, Ollama', href: gh('documind-rag') },
   { title: 'VoiceAssist', text: 'A voice assistant that remembers earlier conversations. If the internet drops, it falls back to an offline voice.', tech: 'Whisper, Ollama, SQLite, Docker', href: gh('voiceassist') },
   { title: 'Object Measurement', text: 'Width and height in millimetres from a single photo. It uses a bank card in the picture as the ruler.', tech: 'OpenCV calibration, Mask R-CNN', href: gh('xis-object-measurement') },

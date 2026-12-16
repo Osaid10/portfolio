@@ -202,6 +202,14 @@ body:not([data-scene='chat']) .brand,
   text-shadow: 0 0 22px rgb(61 255 138 / 0.55);
   margin: 2px 0 12px;
 }
+.tagline {
+  flex: none;
+  margin: 0 0 10px;
+  font-family: 'Hanken Grotesk Variable', sans-serif;
+  line-height: 1.4;
+  color: var(--go);
+}
+.docked .tagline,
 .docked .name {
   display: none;
 }
@@ -273,6 +281,33 @@ body:not([data-scene='chat']) .brand,
   padding: 0.5em 0.85em;
   font-size: 0.93em;
   transition: background 0.15s, color 0.15s;
+}
+.cv,
+.cv:visited {
+  background: var(--go);
+  color: var(--void);
+  font-weight: 650;
+  text-decoration: none;
+}
+.cv:hover {
+  background: #eafff2;
+}
+.chips .cv {
+  border: 1px solid var(--go);
+  padding: 0.5em 0.85em;
+  font-size: 0.93em;
+}
+.docked .chips .cv {
+  display: none;
+}
+.top nav .cv {
+  padding: 6px 12px;
+  margin: 0 0 -6px;
+  align-self: flex-start;
+  border: 0;
+}
+.menu-btn {
+  display: none;
 }
 .chips button {
   background: rgb(3 14 8 / 0.7);
@@ -390,7 +425,7 @@ body:not([data-scene='chat']) .cue {
 }
 [data-scene='about'] .about .bubble,
 [data-scene='bench'] .bench .bubble,
-[data-power='on'] .contact .bubble {
+[data-scene='contact'] .contact .bubble {
   opacity: 1;
   transform: none;
   pointer-events: auto;
@@ -475,6 +510,9 @@ body:not([data-scene='chat']) .cue {
   font-family: var(--mono);
   font-size: 10.6px;
   color: var(--go);
+}
+.screen .private {
+  color: var(--soft);
 }
 .screen:hover strong {
   color: var(--go);
@@ -711,7 +749,7 @@ body:not([data-scene='chat']) .cue {
   font-family: var(--dot);
   font-weight: 900;
   font-variation-settings: 'ROND' 100;
-  font-size: min(21vw, 52vh);
+  font-size: min(84vw / var(--chars, 4), 52vh);
   line-height: 0.8;
   letter-spacing: -0.04em;
   color: var(--go);
@@ -885,6 +923,19 @@ h3:has([aria-expanded='true']) + .drawer {
   font-weight: 650;
   padding: 16px 22px;
 }
+.reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mail.cv {
+  background: none;
+  color: var(--spark);
+  box-shadow: inset 0 0 0 1.5px var(--spark);
+}
+.mail.cv:hover {
+  color: #1c0f06;
+}
 .mail:hover {
   background: #ffe0c8;
 }
@@ -932,13 +983,54 @@ h3:has([aria-expanded='true']) + .drawer {
     background: rgb(3 12 7 / 0.9);
     box-shadow: 0 0 0 1px rgb(61 255 138 / 0.28);
   }
-  .brand,
-  .top nav a:last-child {
-    display: none;
+  .top {
+    padding: 10px 16px;
+    align-items: center;
+  }
+  .menu-btn {
+    display: block;
+    padding: 9px 14px;
+    border: 1px solid rgb(61 255 138 / 0.45);
+    background: rgb(3 14 8 / 0.9);
   }
   .top nav {
-    width: 100%;
-    justify-content: space-between;
+    display: none;
+  }
+  .menu-btn[aria-expanded='true'] + nav {
+    position: absolute;
+    top: 100%;
+    right: 16px;
+    display: grid;
+    gap: 0;
+    min-width: 210px;
+    padding: 8px 18px 16px;
+    background: #04130b;
+    box-shadow: 0 0 0 1px rgb(61 255 138 / 0.4), 0 18px 50px rgb(0 0 0 / 0.8);
+  }
+  .top nav a {
+    padding: 11px 0;
+    font-size: 1.05rem;
+  }
+  .top nav .cv {
+    margin: 8px 0 0;
+    padding: 11px 14px;
+    text-align: center;
+  }
+  /* big, two lines, and no more glitching once it has settled */
+  .name {
+    white-space: normal;
+    line-height: 0.92;
+  }
+  .glitch .name::before,
+  .glitch .name::after {
+    content: none;
+  }
+  .glitch .name span {
+    transform: none;
+    clip-path: none;
+  }
+  .chips > * {
+    font-family: 'Hanken Grotesk Variable', sans-serif;
   }
   .bubble,
   .bench .bubble {
@@ -970,8 +1062,11 @@ h3:has([aria-expanded='true']) + .drawer {
   }
   .work,
   .services {
+    bottom: 70px; /* stops above the chat bar, so it never covers a card */
     overflow-y: auto;
-    padding: 72px 16px 84px;
+    top: 62px; /* and starts below the header */
+    padding: 12px 16px 28px;
+    mask-image: linear-gradient(transparent, #000 12px calc(100% - 28px), transparent);
   }
   .services {
     display: block;
@@ -1050,7 +1145,7 @@ h3:has([aria-expanded='true']) + .drawer {
   .year {
     top: 84px;
     transform: none;
-    font-size: 34vw;
+    font-size: calc(136vw / var(--chars, 4));
   }
   .moments li {
     left: 16px;

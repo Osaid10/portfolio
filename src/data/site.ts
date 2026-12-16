@@ -10,7 +10,8 @@ export const person = {
   email: 'osaid.khan.afridi1@gmail.com',
   github: 'https://github.com/Osaid10',
   linkedin: 'https://www.linkedin.com/in/osaid-khan-afridi/',
-  availability: 'Available for full-time work now',
+  availability: 'On contract at Aerox Solutions · open to full-time roles',
+  tagline: 'AI engineer · BS AI, GIKI 2026 · open to remote roles, or relocating with visa sponsorship',
   education: 'BS Artificial Intelligence, GIKI, 2022–2026',
 };
 
@@ -45,6 +46,7 @@ export type Work = {
   sections: Section[];
   facts: Fact[];
   links: { label: string; href: string }[];
+  note?: string; // shown where the source link would be
 };
 
 export type CoverKey = 'aicos' | 'agent' | 'lora' | 'attendance' | 'archive' | 'funnel';
@@ -94,6 +96,7 @@ export const work: Work[] = [
       { k: 'Outputs', v: 'PDF + DOCX, deterministic' },
     ],
     links: [],
+    note: 'Private repo — walkthrough on request',
   },
   {
     slug: 'onboarding-agent',
@@ -308,6 +311,17 @@ export const work: Work[] = [
 
 export const experience = [
   {
+    role: 'AI Automation Engineer (Contract)',
+    org: 'Aerox Solutions',
+    when: 'Nov 2026 – Present',
+    note: 'Built LeadGen, the lead-generation system the client uses and now sells to other companies.',
+    bullets: [
+      'Built LeadGen, a lead-generation system the client uses and now sells to other companies: it pulls leads from job ads, online stores and local listings, finds a published email for each and scores its fit.',
+      'Made the outreach writer cite a numbered fact sheet about each prospect and had a guard reject any draft that used something else; the model can run locally on a CPU through Ollama, so writing costs nothing.',
+      'Put every compliance rule in code and checked it twice, at enrolment and at send time: Companies House matching for UK leads, country blocks, a permanent opt-out list and business-hours sending, with 67 passing tests.',
+    ],
+  },
+  {
     role: 'Agentic AI Intern',
     org: 'Mercurial Minds',
     when: 'Jul – Sep 2026',
@@ -331,8 +345,8 @@ export const experience = [
   },
 ];
 
-/** Set to a path under /public (e.g. '/osaid-khan-afridi-cv.pdf') once the public CV version is confirmed. */
-export const resumePdf: string | null = null;
+/** The CV under /public. Set to null and every Download CV button disappears. */
+export const resumePdf: string | null = '/Osaid_Khan_Afridi_CV.pdf';
 
 export const studio = {
   paragraphs: [
@@ -344,7 +358,7 @@ export const studio = {
     { k: 'Studied', v: 'BS Artificial Intelligence, GIKI ’26' },
     { k: 'Works in', v: 'Python · PyTorch · LangGraph · RAG' },
     { k: 'Also', v: 'Event Coordinator, Naqsh Art Society' },
-    { k: 'Now', v: 'Available for full-time work' },
+    { k: 'Now', v: 'On contract at Aerox Solutions, open to full-time roles' },
   ],
 };
 

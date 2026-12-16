@@ -3,14 +3,14 @@ import '@fontsource-variable/hanken-grotesk';
 import '@fontsource/fragment-mono';
 import '@fontsource-variable/doto/rond.css';
 import '../lab/lab.css';
-import { bot, person, work } from '../data/site';
+import { bot, person, resumePdf, work } from '../data/site';
 import { bench, services, years } from '../data/services';
 import { AT } from '../lab/timeline';
 
 const topics = [
   { k: 'Who', t: `You made it. I'm ${bot.name}. He is ${person.name}, an AI engineer in Islamabad. He built me, and he never switched me off.` },
   { k: 'Builds', t: `He builds LLM systems that have to be right, not just fluent. Agents that stop and ask a human. Retrieval that shows its sources. Fine-tuning he can explain down to the matrices.` },
-  { k: 'Worked', t: `Two internships. At Mercurial Minds he built a searchable university archive and a hiring agent that cannot hire. At AIRLOOP he was on the team behind a pothole detector that is still in use.` },
+  { k: 'Worked', t: `On contract at Aerox Solutions, he built LeadGen, which the client uses and now sells to other companies. Before that, two internships. At Mercurial Minds he built a searchable university archive and a hiring agent that cannot hire. At AIRLOOP he was on the team behind a pothole detector that is still in use.` },
   { k: 'Studied', t: `Artificial Intelligence at GIKI, 2022 to 2026. For his final year he built a face-recognition register and tested it with about 150 students. It got about 94% of them right.` },
   { k: 'Off duty', t: `He ran events for Naqsh, the art society at GIKI. Their festival brought more than 500 people to campus. It explains why I have a personality.` },
 ];
@@ -44,13 +44,15 @@ const description = `${person.name} builds AI agents, automations and document s
 
     <header class="top">
       <a class="brand" href="#chat" data-go={AT.chat}>{person.name}</a>
-      <nav aria-label="Sections">
+      <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Sections">
         <a href="#about" data-go={AT.about}>About</a>
         <a href="#work" data-go={AT.work}>Projects</a>
         <a href="#services" data-go={AT.services}>Services</a>
         <a href="#years" data-go={AT.years}>Timeline</a>
         <a href="#contact" data-go={AT.contact}>Contact</a>
-        <a class="plain" href="/plain">Plain version</a>
+        <a href="/plain">Plain version</a>
+        {resumePdf && <a class="cv" href={resumePdf} download>Download CV</a>}
       </nav>
     </header>
 
@@ -63,8 +65,10 @@ const description = `${person.name} builds AI agents, automations and document s
         </button>
         <div id="chat-body" class="chat-body">
           <h1 class="name" data-text={person.name} aria-label={title}><span data-name>{person.name}</span></h1>
+          <p class="tagline">{person.tagline}</p>
           <div class="log" data-log role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
           <div class="chips" data-chips>
+            {resumePdf && <a class="cv" href={resumePdf} download>Download CV</a>}
             <button type="button">What has he built?</button>
             <button type="button">What can he do for me?</button>
             <button type="button">Can I hire him?</button>
@@ -100,6 +104,7 @@ const description = `${person.name} builds AI agents, automations and document s
                   <strong>{w.title}</strong>
                   <span class="short">{w.wall}</span>
                   <span class="dim">{w.dimensions}</span>
+                  {w.note && <span class="dim private">{w.note}</span>}
                 </a>
               </li>
             ))
@@ -175,8 +180,11 @@ const description = `${person.name} builds AI agents, automations and document s
       <section id="contact" class="scene contact" aria-labelledby="contact-h">
         <div class="bubble">
           <h2 id="contact-h">Power’s back<br />So am I</h2>
-          <p>He is available for full-time work, and for projects. Tell him what eats your week. Tell him {bot.name} sent you.</p>
-          <a class="mail" href={`mailto:${person.email}`}>{person.email}</a>
+          <p>He's on contract at Aerox Solutions and open to full-time roles and projects. Tell him what eats your week. Tell him {bot.name} sent you.</p>
+          <div class="reach">
+            <a class="mail" href={`mailto:${person.email}`}>{person.email}</a>
+            {resumePdf && <a class="mail cv" href={resumePdf} download>Download CV</a>}
+          </div>
           <p class="links"><a href={person.github}>GitHub</a><a href={person.linkedin}>LinkedIn</a><a href="/plain">Plain version</a></p>
         </div>
       </section>

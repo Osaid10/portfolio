@@ -12,13 +12,13 @@ import { person, statement, work, experience, skills, resumePdf } from '../data/
           <a href="/">Back to the lab</a>
         </p>
         <h1>{person.name}</h1>
-        <p class="role">{person.role} · {person.location} · <strong>{person.availability}, and for projects</strong></p>
+        <p class="role">{person.role} · {person.location} · <strong>{person.availability}</strong></p>
         <p class="contact">
           <a href={`mailto:${person.email}`}>{person.email}</a>
           <a href={person.github}>GitHub</a>
           <a href={person.linkedin}>LinkedIn</a>
-          {resumePdf && <a href={resumePdf} download>CV (PDF)</a>}
         </p>
+        {resumePdf && <a class="cv" href={resumePdf} download>Download CV</a>}
         <p class="lead">{statement.lead}</p>
       </header>
 
@@ -51,6 +51,7 @@ import { person, statement, work, experience, skills, resumePdf } from '../data/
               <p>{w.wall}</p>
               <p class="metric">{w.dimensions}</p>
               <p class="stack">{w.medium}</p>
+              {w.note && <p class="stack">{w.note}</p>}
               {w.links.map((l) => (
                 <p class="stack">
                   <a href={l.href}>{l.href.replace('https://', '')}</a>
@@ -67,7 +68,7 @@ import { person, statement, work, experience, skills, resumePdf } from '../data/
           services.map((s) => (
             <article>
               <h3>{s.title}</h3>
-              <p>{s.text}</p>
+              <p>{s.mine ?? s.text}</p>
               <p class="stack">Built before: {s.proof.map((l, i) => (<>{i > 0 && ', '}<a href={l.href}>{l.label}</a></>))}</p>
             </article>
           ))
@@ -80,7 +81,7 @@ import { person, statement, work, experience, skills, resumePdf } from '../data/
           bench.map((b) => (
             <article>
               <h3><a href={b.href}>{b.title}</a></h3>
-              <p>{b.text}</p>
+              <p>{b.mine ?? b.text}</p>
               <p class="stack">{b.tech}</p>
             </article>
           ))
@@ -134,6 +135,18 @@ import { person, statement, work, experience, skills, resumePdf } from '../data/
     flex-wrap: wrap;
     gap: 6px 18px;
     margin: 0 0 24px;
+  }
+  .cv {
+    display: inline-block;
+    background: var(--signal);
+    color: #030806;
+    font-weight: 650;
+    text-decoration: none;
+    padding: 11px 18px;
+  }
+  .cv:hover {
+    background: #eafff2;
+    color: #030806;
   }
   .lead {
     font-size: 1.2rem;
