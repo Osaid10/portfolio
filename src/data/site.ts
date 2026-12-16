@@ -313,10 +313,10 @@ export const experience = [
   {
     role: 'AI Automation Engineer (Contract)',
     org: 'Aerox Solutions',
-    when: 'Nov 2026 – Present',
-    note: 'Built LeadGen, the lead-generation system the client uses and now sells to other companies.',
+    when: 'Nov 2026 – Present · Remote',
+    note: 'Builds Aerox Solutions\' AI projects on a per-project contract. First project: LeadGen, which Aerox uses and now sells to other companies.',
     bullets: [
-      'Built LeadGen, a lead-generation system the client uses and now sells to other companies: it pulls leads from job ads, online stores and local listings, finds a published email for each and scores its fit.',
+      'First project: built LeadGen, a lead-generation system Aerox uses and now sells to other companies: it pulls leads from job ads, online stores and local listings, finds a published email for each and scores its fit.',
       'Made the outreach writer cite a numbered fact sheet about each prospect and had a guard reject any draft that used something else; the model can run locally on a CPU through Ollama, so writing costs nothing.',
       'Put every compliance rule in code and checked it twice, at enrolment and at send time: Companies House matching for UK leads, country blocks, a permanent opt-out list and business-hours sending, with 67 passing tests.',
     ],

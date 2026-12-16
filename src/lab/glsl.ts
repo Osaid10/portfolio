@@ -138,16 +138,20 @@ void main(){
 export const BOT_VS = `#version 300 es
 in vec2 a; out vec2 v;
 uniform mat3 uM; uniform vec2 uRes;
-void main(){ v=a*.5+.5; v.y=1.-v.y; vec3 p=uM*vec3(v,1.);
+void main(){ v=a*.5+.5; v.y=1.-v.y; v.x*=1.14; vec3 p=uM*vec3(v,1.); // a little wider than the picture, so a wave is never cut off
+
   gl_Position=vec4(p.x/uRes.x*2.-1.,1.-p.y/uRes.y*2.,0.,1.); }`;
 export const BOT = HEAD + `
 uniform sampler2D uTex, uDep, uFace; uniform float uFix; uniform vec4 uBox; uniform vec2 uLook; uniform float uWave, uBlink, uTalk, uAlpha, uNod;
+float inside(vec2 u){ return step(0.,u.x)*step(u.x,1.)*step(0.,u.y)*step(u.y,1.); }
 vec2 turn(vec2 p, vec2 c, float a){ p-=c; float s=sin(a), k=cos(a); return c+vec2(k*p.x+s*p.y,-s*p.x+k*p.y); }
 void main(){
   vec2 q = mix(uBox.xy,uBox.zw,v);
   q.y += sin(uTime*1.5)*1.6*smoothstep(720.,300.,q.y);               // breathing servos
-  float hand = smoothstep(858.,925.,q.x+(690.-q.y)*.12)*smoothstep(760.,690.,q.y);
-  q = mix(q, turn(q,vec2(888.,694.),uWave), hand);
+  // the waving forearm is its own layer, bending at the elbow, so nothing else can be dragged along
+  vec2 arm = turn(q,vec2(888.,694.),uWave*smoothstep(10.,190.,length(q-vec2(888.,694.))));
+  float isBody = 1.-smoothstep(850.,885.,q.x), isArm = smoothstep(850.,885.,arm.x);
+  arm -= uLook*vec2(9.,5.)*(texture(uDep,(arm-uBox.xy)/(uBox.zw-uBox.xy)).r-.5);
   float head = 1.-smoothstep(.84,1.26,length((q-vec2(704.,196.))/vec2(178.,206.)));
   q = mix(q, turn(q,vec2(652.,392.),uLook.x*.055+uNod*.02)-vec2(uLook.x*5.,uLook.y*5.+uNod*3.), head);
   float dp = texture(uDep,(q-uBox.xy)/(uBox.zw-uBox.xy)).r;
@@ -157,8 +161,11 @@ void main(){
   float jaw = smoothstep(296.,306.,q.y+(q.x-680.)*-.28)*head*smoothstep(400.,372.,q.y);
   q.y -= uTalk*7.*jaw;
   vec2 uv=(q-uBox.xy)/(uBox.zw-uBox.xy);
-  vec4 c = texture(uTex,uv);
-  if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) c=vec4(0.);
+  vec4 c = inside(uv)*texture(uTex,uv)*vec4(vec3(1.),isBody);
+  vec2 av=(arm-uBox.xy)/(uBox.zw-uBox.xy);
+  vec4 f = inside(av)*texture(uTex,av)*vec4(vec3(1.),isArm);
+  float al = min(1.,c.a+f.a);
+  c = vec4(al>0. ? (c.rgb*c.a+f.rgb*f.a)/(c.a+f.a) : vec3(0.), al);
   vec2 fv=(q-vec2(540.,30.))/vec2(330.,380.);
   if(uFix>0.&&fv.x>0.&&fv.x<1.&&fv.y>0.&&fv.y<1.) c.rgb=mix(c.rgb,texture(uFace,fv).rgb,uFix*(1.-smoothstep(.80,1.0,length((q-vec2(704.,200.))/vec2(160.,185.)))));
   // dress the plastic in the room's light

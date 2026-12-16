@@ -389,16 +389,18 @@ body:not([data-scene='chat']) .cue {
   visibility: visible;
 }
 
-/* what the robot says: dark glass, lit from its own side */
+/* what the robot says: the same green as its eye, solid enough to lift off the room */
 .bubble {
-  --edge: rgb(255 178 122 / 0.75);
+  --edge: var(--go);
+  --fill: #0b4527;
   position: absolute;
   left: 50%;
   top: 14vh;
   width: min(40rem, 46vw);
-  background: rgb(7 13 10 / 0.9);
-  color: #f3ece4;
-  border: 1.5px solid var(--edge);
+  background: var(--fill);
+  color: #eafff2;
+  border: 2px solid var(--edge);
+  box-shadow: 0 0 60px rgb(61 255 138 / 0.22), 0 24px 70px rgb(0 0 0 / 0.55);
   border-radius: 30px;
   padding: clamp(22px, 2.3vw, 38px);
   opacity: 0;
@@ -419,7 +421,7 @@ body:not([data-scene='chat']) .cue {
 }
 .bubble::after {
   right: calc(100% - 3px);
-  background: #080d0a;
+  background: var(--fill);
   transform: translateY(1px) scale(0.92);
   transform-origin: 100% 40%;
 }
@@ -437,7 +439,6 @@ body:not([data-scene='chat']) .cue {
   font-size: clamp(2rem, 3.9vw, 3.7rem);
   line-height: 0.95;
   margin-bottom: 16px;
-  color: var(--spark);
 }
 .say {
   font-size: clamp(1.05rem, 1.45vw, 1.35rem);
@@ -447,13 +448,13 @@ body:not([data-scene='chat']) .cue {
   text-wrap: pretty;
 }
 .topics button {
-  border-color: rgb(255 178 122 / 0.4);
+  border-color: rgb(61 255 138 / 0.55);
   font-size: 0.95rem;
 }
 .topics button:hover,
 .topics button[aria-pressed='true'] {
-  background: var(--spark);
-  color: #1c0f06;
+  background: var(--go);
+  color: var(--void);
 }
 
 .work h2 {
@@ -776,7 +777,7 @@ body:not([data-scene='chat']) .cue {
 }
 .when {
   margin: 0 0 10px;
-  color: var(--spark);
+  color: var(--soft);
   font-size: 1.05rem;
 }
 .moments h3 {
@@ -848,7 +849,7 @@ body:not([data-scene='chat']) .cue {
   padding: 0;
 }
 .bench li {
-  border-top: 1px solid rgb(255 178 122 / 0.28);
+  border-top: 1px solid rgb(61 255 138 / 0.35);
 }
 .bench h3 {
   font-family: inherit;
@@ -865,14 +866,14 @@ body:not([data-scene='chat']) .cue {
 .bench h3 button::after {
   content: '+';
   font-family: var(--mono);
-  color: var(--spark);
+  color: var(--go);
 }
 .bench h3 button[aria-expanded='true']::after {
   content: '−';
 }
 .bench h3 button:hover,
 .bench h3 button[aria-expanded='true'] {
-  color: var(--spark);
+  color: var(--go);
 }
 .drawer {
   display: grid;
@@ -898,10 +899,10 @@ h3:has([aria-expanded='true']) + .drawer {
   gap: 20px;
   padding-bottom: 10px;
   font-size: 0.95rem;
-  color: #c9b8a8;
+  color: #b4dcc4;
 }
 .tech a {
-  color: var(--spark);
+  color: var(--go);
   text-underline-offset: 4px;
 }
 
@@ -916,8 +917,8 @@ h3:has([aria-expanded='true']) + .drawer {
 }
 .mail {
   display: inline-block;
-  background: var(--spark);
-  color: #1c0f06;
+  background: var(--go);
+  color: var(--void);
   text-decoration: none;
   font-size: clamp(1.05rem, 1.6vw, 1.45rem);
   font-weight: 650;
@@ -930,14 +931,15 @@ h3:has([aria-expanded='true']) + .drawer {
 }
 .mail.cv {
   background: none;
-  color: var(--spark);
-  box-shadow: inset 0 0 0 1.5px var(--spark);
+  color: var(--go);
+  box-shadow: inset 0 0 0 1.5px var(--go);
 }
 .mail.cv:hover {
-  color: #1c0f06;
+  background: #eafff2;
+  color: var(--void);
 }
 .mail:hover {
-  background: #ffe0c8;
+  background: #eafff2;
 }
 .contact .links {
   display: flex;
@@ -954,6 +956,12 @@ h3:has([aria-expanded='true']) + .drawer {
   .bubble {
     top: 11vh;
     padding: 20px 26px;
+  }
+  .bench h2 {
+    font-size: 1.5rem; /* one line, so the list clears the chat bar */
+  }
+  .bench .bubble {
+    top: 47%;
   }
   .services {
     padding-top: 62px;
