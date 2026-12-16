@@ -27,6 +27,8 @@ npm run check    # types
 npm run build    # static site in dist/
 ```
 
+Every push to `main` deploys to Vercel automatically.
+
 ## Where things are
 
 | Path | What |
